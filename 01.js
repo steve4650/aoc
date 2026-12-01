@@ -1,5 +1,11 @@
-const test_input = (await Bun.file("test_input").text()).split("\n").map((n) => Number(n));
-const input = (await Bun.file("input").text()).split("\n").map((n) => Number(n));
+const test_input = (await Bun.file("test_input").text())
+  .split("\n")
+  .filter((s) => s.trim().length !== 0)
+  .map((n) => Number(n));
+const input = (await Bun.file("input").text())
+  .split("\n")
+  .filter((s) => s.trim().length !== 0)
+  .map((n) => Number(n));
 
 function ans(list, part_b) {
   const map = new Map();
