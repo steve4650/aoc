@@ -8,6 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     name: testing and linting this branch
     steps:
+      - name: check out this repo
+        uses: actions/checkout@v6
       - name: setup bun
         uses: oven-sh/setup-bun@v2
         with:
