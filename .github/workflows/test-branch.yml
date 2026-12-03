@@ -1,0 +1,22 @@
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    name: testing and linting this branch
+    steps:
+      - name: setup bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: fmt / lint
+        run: |
+          bun i
+          bun run oxfmt --check
+          bun run oxlint
+      - name: check for TODO string instances
+        run: |
+          git ls-files | grep -v test-branch\.yml | xargs grep -Ii todo | wc -l | xargs uv run python3 -c "import sys; sys.exit(0 if int(sys.argv[1]) == 0 else 1)"
