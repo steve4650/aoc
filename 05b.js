@@ -1,4 +1,4 @@
-const input = (await Bun.file("test_input").text())
+const input = (await Bun.file("input").text())
   .trim()
   .replaceAll("[", "")
   .split("]")
@@ -32,18 +32,21 @@ function apply(n, button) {
 
 const lookup = new Map();
 
-function recurse(n) {
-  console.log(n);
-  for (const button of input) {
-    const next = apply(n, button);
-    if (!(lookup.get(n) || n > 9999)) {
-      lookup.set(next);
-      recurse(next);
+function dfs() {
+  const stack = [0];
+  while (stack.length > 0) {
+    const n = stack.pop();
+    for (const button of input) {
+      const next = apply(n, button);
+      if (!lookup.get(next) && next <= 9999) {
+        lookup.set(next, true);
+        stack.push(next);
+      }
     }
   }
 }
 
-recurse(0);
+dfs(0);
 
 let res = 0;
 for (const k of lookup.keys()) {
