@@ -25,7 +25,7 @@ function a(grid) {
   const n = Math.sqrt(Object.keys(grid).length);
   let a = get_corner(grid);
   let visited = new Set();
-  for (let i = 0; i < n - 2; i++) {
+  for (let i = 0; i < Math.floor(n / 2); i++) {
     visited.add(a);
     const next = grid[a].difference(visited);
     console.log(a, next, "\n-----\n");
