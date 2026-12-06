@@ -28,7 +28,6 @@ function a(grid) {
   for (let i = 0; i < Math.floor(n / 2); i++) {
     visited.add(a);
     const next = grid[a].difference(visited);
-    console.log(a, next, "\n-----\n");
     visited = visited.union(next);
     const [b, c] = [...next];
     [a] = grid[b].intersection(grid[c]).difference(visited);
