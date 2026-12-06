@@ -1,23 +1,49 @@
-const input = (await Bun.file("test_input").text())
+const graph = new Map();
+
+(await Bun.file("test_input").text())
   .trim()
   .split("\n")
-  .map((line) => {
-    const [a, b] = line.replaceAll(/\s+/g, "").split("<->");
-    const conn = b.split(",").map((x) => Number(x));
-    return [Number(a), conn];
+  .forEach((line) => {
+    const [a, conn_s] = line.replaceAll(/\s+/g, "").split("<->");
+    const conn = conn_s.split(",").map((x) => Number(x));
+    for (const b of conn) {
+      add(a, b);
+    }
   });
 
-const graph = {};
-
-function find(a) {
-  if (!a.parent) {
-  }
-  if (a.parent === a) {
+function find_parent(a, children) {
+  if (graph.get(a).parent === a) {
+    if (children) {
+      graph.get(a).children = graph.get(a).children.union(children);
+    }
     return a;
   }
-  a.parent = find(a.parent);
-  return a.parent;
+  children ||= new Set();
+  children.add(a);
+  const p = find_parent(graph.get(a).parent, children);
+  graph.get(a).parent = p;
+  graph.get(a).children = new Set();
+  return p;
 }
 
-for (const [a, conn] of input) {
+function add(a, b) {
+  if (!graph.get(a)) {
+    graph.set(a, { children: new Set(), parent: a });
+  }
+  if (!graph.get(b)) {
+    graph.set(b, { children: new Set(), parent: b });
+  }
+  const a_p = find_parent(a);
+  const b_p = find_parent(b);
+  if (a_p === b_p) {
+    return;
+  }
+  if (a_p < b_p) {
+    graph.get(b_p).parent = a_p;
+    return;
+  }
+  // else
+  graph.get(a_p).parent = b_p;
 }
+
+console.log(graph);
