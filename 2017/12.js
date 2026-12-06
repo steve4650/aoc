@@ -4,8 +4,9 @@ const graph = new Map();
   .trim()
   .split("\n")
   .forEach((line) => {
-    const [a, conn_s] = line.replaceAll(/\s+/g, "").split("<->");
+    const [a_s, conn_s] = line.replaceAll(/\s+/g, "").split("<->");
     const conn = conn_s.split(",").map((x) => Number(x));
+    const a = Number(a_s);
     for (const b of conn) {
       add(a, b);
     }
@@ -46,4 +47,4 @@ function add(a, b) {
   graph.get(a_p).parent = b_p;
 }
 
-console.log(graph);
+console.log(graph.get(0).children.size + 1);
