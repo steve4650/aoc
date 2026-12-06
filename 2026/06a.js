@@ -21,7 +21,7 @@ function get_corner(grid) {
   }
 }
 
-function a(grid) {
+function b(grid) {
   const n = Math.sqrt(Object.keys(grid).length);
   let a = get_corner(grid);
   let visited = new Set();
@@ -35,4 +35,5 @@ function a(grid) {
   return a;
 }
 
-console.log(a(grid));
+console.log(grid);
+console.log(b(grid));
