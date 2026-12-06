@@ -56,3 +56,11 @@ function set_parent(a, p) {
 }
 
 console.log(graph.get(0).children.size + 1);
+
+let count = 0;
+for (const a of graph.keys()) {
+  if (graph.get(a).parent === a) {
+    count++;
+  }
+}
+console.log(count);
