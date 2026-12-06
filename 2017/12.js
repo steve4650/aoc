@@ -1,6 +1,6 @@
 const graph = new Map();
 
-(await Bun.file("test_input").text())
+(await Bun.file("input").text())
   .trim()
   .split("\n")
   .forEach((line) => {
@@ -40,11 +40,19 @@ function add(a, b) {
     return;
   }
   if (a_p < b_p) {
-    graph.get(b_p).parent = a_p;
+    set_parent(b_p, a_p);
     return;
   }
   // else
-  graph.get(a_p).parent = b_p;
+  set_parent(a_p, b_p);
+}
+
+function set_parent(a, p) {
+  graph.get(a).parent = p;
+  graph.get(p).children.add(a);
+  for (const c of graph.get(a).children) {
+    set_parent(c, p);
+  }
 }
 
 console.log(graph.get(0).children.size + 1);
