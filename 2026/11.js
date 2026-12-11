@@ -1,4 +1,4 @@
-const input = (await Bun.file("input").text())
+const input = (await Bun.file("test_input").text())
   .trim()
   .split("\n")
   .map((line) => {
@@ -18,7 +18,7 @@ const input = (await Bun.file("input").text())
     return (acc) => (acc > Number(num) ? fxn(acc) : acc);
   });
 
-let val = 2026;
+let val = 412;
 for (const fxn of input) {
   val = fxn(val);
 }
