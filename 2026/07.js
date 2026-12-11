@@ -6,9 +6,9 @@ const graph = {};
   .forEach((line) => {
     if (line.indexOf("is between") !== -1) {
       const [a, b, c] = line.replaceAll("is between", "").replaceAll("and", "").split(/\s+/);
-      graph[a] ||= { between_pairs: []};
+      graph[a] ||= { between_pairs: [] };
       graph[b] ||= { between_targets: [] };
-      graph[c ||= { between_targets: []};
+      graph[c] ||= { between_targets: [] };
       graph[a]["between_pairs"] ||= [b, c].sort();
     }
     if (line.indexOf("is at") !== -1) {
